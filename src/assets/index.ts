@@ -39,6 +39,20 @@ import img_miogo2 from "./projects_image/img_miogo2.png";
 import img_miogo3 from "./projects_image/img_miogo3.png";
 import img_miogo4 from "./projects_image/img_miogo4.png";
 import img_miogo5 from "./projects_image/img_miogo5.png";
+import img_mindprint from "./projects_image/img_mindprint.png";
+import img_mindprint1 from "./projects_image/img_mindprint1.png";
+import img_mindprint2 from "./projects_image/img_mindprint2.png";
+import img_mindprint3 from "./projects_image/img_mindprint3.png";
+import img_mindprint4 from "./projects_image/img_mindprint4.png";
+import img_mindprint5 from "./projects_image/img_mindprint5.png";
+import img_mindprint6 from "./projects_image/img_mindprint6.png";
+import img_whatnot2eat from "./projects_image/img_whatnot2eat.png";
+import img_whatnot2eat1 from "./projects_image/img_whatnot2eat1.png";
+import img_whatnot2eat2 from "./projects_image/img_whatnot2eat2.png";
+import img_whatnot2eat3 from "./projects_image/img_whatnot2eat3.png";
+import img_whatnot2eat4 from "./projects_image/img_whatnot2eat4.png";
+import img_whatnot2eat5 from "./projects_image/img_whatnot2eat5.png";
+import img_whatnot2eat6 from "./projects_image/img_whatnot2eat6.png";
 
 // Unused Project Images (Archived in ./unused/)
 import img_catchndealz from "./unused/img_catchndealz.jpg";
@@ -123,6 +137,20 @@ export const images = {
   img_miogo3,
   img_miogo4,
   img_miogo5,
+  img_mindprint,
+  img_mindprint1,
+  img_mindprint2,
+  img_mindprint3,
+  img_mindprint4,
+  img_mindprint5,
+  img_mindprint6,
+  img_whatnot2eat,
+  img_whatnot2eat1,
+  img_whatnot2eat2,
+  img_whatnot2eat3,
+  img_whatnot2eat4,
+  img_whatnot2eat5,
+  img_whatnot2eat6,
 
   // Unused
   img_catchndealz,

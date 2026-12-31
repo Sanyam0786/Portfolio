@@ -438,4 +438,183 @@ export const projects: ProjectItem[] = [
       { value: "AI Coach", label: "Guided Support" },
     ],
   },
+  {
+    id: "mindprint-studio",
+    title: "MindPrint Studio",
+    role: "React Native Developer",
+    description:
+      "A parent-focused app that scans a child's colored pages and turns them into encouraging AI-powered insights, creativity scores and progress reports, supported by a web admin panel for managing coloring book content.",
+    tags: [
+      "React Native",
+      "TypeScript",
+      "Vision Camera",
+      "ML Kit",
+      "RevenueCat",
+      "Firebase",
+      "AWS S3",
+      "TanStack Query",
+      "Admin Panel",
+    ],
+    coverColor: "bg-gradient-to-br from-lime-400 to-emerald-600",
+
+    coverImage: images.img_mindprint,
+    screenshots: [
+      images.img_mindprint1,
+      images.img_mindprint2,
+      images.img_mindprint3,
+      images.img_mindprint4,
+      images.img_mindprint5,
+      images.img_mindprint6,
+    ],
+    demo: {
+      store: {
+        ios: "https://apps.apple.com/sa/app/mindprint-studio/id6775724281",
+        android: "https://play.google.com/store/apps/details?id=com.mindprint",
+      },
+    },
+
+    highlights: [
+      "Camera and gallery scanning that identifies each coloring page from its printed code",
+      "AI-generated report with creativity scores, insights and tips for next time",
+      "Progress report with score trends across past scans",
+      "Subscriptions with a 7-day free trial and a parental check before purchase",
+      "Web admin panel for managing coloring templates and page codes",
+    ],
+
+    features: [
+      "Google and Apple sign-in",
+      "Intro walkthrough and profile setup",
+      "Coloring page capture from camera or gallery",
+      "Completion, creativity, color and detail scores with an overall score",
+      "Encouragement message, key insights and suggestions for each scan",
+      "Paginated scan history",
+      "Trend insights and progress graph",
+      "Monthly and yearly subscriptions with purchase restore",
+      "Profile editing, logout and account deletion",
+      "Remote-configured app update prompt using Firestore",
+      "Admin panel: template uploads, QR code mapping and coloring book page management",
+      "Admin panel: scan activity, generated reports and basic usage analytics",
+    ],
+
+    challenges: [
+      {
+        problem:
+          "Matching a photo of a colored page to the correct template without asking the parent to pick it",
+        solution:
+          "Read the page's printed code on the device with ML Kit, then sent the page ID and image to the backend for analysis",
+      },
+      {
+        problem:
+          "Camera sessions failing on iOS after leaving the scan screen and returning to it",
+        solution:
+          "Remounted the camera with fresh native outputs on each screen focus and rechecked permissions when the app returned to the foreground",
+      },
+      {
+        problem:
+          "Large camera photos slowing down uploads before analysis could start",
+        solution:
+          "Resized and compressed images on the device before uploading them to AWS S3",
+      },
+      {
+        problem:
+          "A crash on the New Architecture (Fabric) when closing the subscription screen",
+        solution:
+          "Removed the gradient view from the tree and delayed navigation by two frames so Fabric could settle before the screen closed",
+      },
+    ],
+
+    impact: [
+      { value: "AI Scanning", label: "Creativity Insights" },
+      { value: "4 Scores", label: "Per Artwork Report" },
+      { value: "7-Day", label: "Free Trial" },
+      { value: "Trends", label: "Progress Tracking" },
+    ],
+  },
+  {
+    id: "whatnot2eat",
+    title: "WhatNot2Eat Gluten+ Scanner",
+    role: "React Native Developer",
+    description:
+      "A food scanning app for Australian shoppers that checks products for gluten, dairy, soy, additives and more by barcode or search, and suggests better alternatives. Available in Australia only.",
+    tags: [
+      "React Native",
+      "TypeScript",
+      "Vision Camera",
+      "Barcode Scanner",
+      "Firebase",
+      "AWS S3",
+      "TanStack Query",
+      "Redux Toolkit",
+    ],
+    coverColor: "bg-gradient-to-br from-orange-400 to-rose-500",
+
+    coverImage: images.img_whatnot2eat,
+    screenshots: [
+      images.img_whatnot2eat1,
+      images.img_whatnot2eat2,
+      images.img_whatnot2eat3,
+      images.img_whatnot2eat4,
+      images.img_whatnot2eat5,
+      images.img_whatnot2eat6,
+    ],
+    demo: {
+      store: {
+        ios: "https://apps.apple.com/au/app/id6799020581",
+        android:
+          "https://play.google.com/store/apps/details?id=com.foodintol.whatnottoeatapp",
+      },
+    },
+
+    highlights: [
+      "Live barcode scanning that opens the product result straight from the camera",
+      "Clear product rating with additives, anti-nutrients and ingredient flags",
+      "Top 20 better-rated products by category",
+      "Community product submissions with photos of the label and ingredients",
+    ],
+
+    features: [
+      "Google and Apple sign-in with profile setup",
+      "Barcode scanning with camera permission handling",
+      "Product and fresh produce search with paginated results",
+      "Detail pages for additives and anti-nutrients, including early signs and possible effects",
+      "Category browsing with Top 20 product lists",
+      "Recent searches and full search history",
+      "Submit a missing product with photos",
+      "Profile editing, logout and account deletion",
+      "Remote-configured app update prompt using Firestore",
+    ],
+
+    challenges: [
+      {
+        problem:
+          "The camera reports the same barcode many times a second, which can open the product screen repeatedly",
+        solution:
+          "Locked the scanner after the first valid code and replaced the scanner screen with the product result",
+      },
+      {
+        problem:
+          "Uploading product photos without exposing storage credentials in the app",
+        solution:
+          "Requested presigned URLs from the backend and uploaded images straight to AWS S3, with file size checks before upload",
+      },
+      {
+        problem: "Handling products that are not yet in the database",
+        solution:
+          "Designed a not-found screen that offers Top 20 products, a return to scan or search, and a guided product submission",
+      },
+      {
+        problem:
+          "Keeping search history accurate across scanning, searching and browsing",
+        solution:
+          "Tagged each product request with its source and refreshed the cached history with TanStack Query after scans and searches",
+      },
+    ],
+
+    impact: [
+      { value: "Community", label: "Product Submissions" },
+      { value: "Top 20", label: "Picks by Category" },
+      { value: "Barcode", label: "Scan & Check" },
+      { value: "Australian App", label: "Product Focus" },
+    ],
+  },
 ];
