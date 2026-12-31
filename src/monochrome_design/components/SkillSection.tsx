@@ -49,9 +49,9 @@ export default function MonochromeSkillsSection(): React.JSX.Element {
                 <span className="text-xs font-semibold text-zinc-200 group-hover:text-white transition-colors block truncate">
                   {skill.name}
                 </span>
-                <span className="text-[10px] font-mono text-zinc-400">
+                {/* <span className="text-[10px] font-mono text-zinc-400">
                   {skill.level}
-                </span>
+                </span> */}
               </div>
             </motion.div>
           ))}

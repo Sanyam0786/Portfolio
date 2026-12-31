@@ -33,6 +33,12 @@ import img_cyberboss2 from "./projects_image/img_cyberboss2.jpg";
 import img_cyberboss3 from "./projects_image/img_cyberboss3.jpg";
 import img_cyberboss4 from "./projects_image/img_cyberboss4.jpg";
 import img_cyberboss5 from "./projects_image/img_cyberboss5.jpg";
+import img_miogo from "./projects_image/img_miogo.png";
+import img_miogo1 from "./projects_image/img_miogo1.png";
+import img_miogo2 from "./projects_image/img_miogo2.png";
+import img_miogo3 from "./projects_image/img_miogo3.png";
+import img_miogo4 from "./projects_image/img_miogo4.png";
+import img_miogo5 from "./projects_image/img_miogo5.png";
 
 // Unused Project Images (Archived in ./unused/)
 import img_catchndealz from "./unused/img_catchndealz.jpg";
@@ -111,6 +117,12 @@ export const images = {
   img_cyberboss3,
   img_cyberboss4,
   img_cyberboss5,
+  img_miogo,
+  img_miogo1,
+  img_miogo2,
+  img_miogo3,
+  img_miogo4,
+  img_miogo5,
 
   // Unused
   img_catchndealz,

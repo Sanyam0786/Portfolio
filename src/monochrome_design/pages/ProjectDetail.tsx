@@ -16,6 +16,7 @@ import { FiGithub } from 'react-icons/fi'
 import { projects } from '../../../data/projects'
 import MonochromeFooter from '../components/Footer'
 import ContactModal from '../components/ContactModal'
+import IPhoneFrame from '../../components/IPhoneFrame'
 
 export default function MonochromeProjectDetail(): React.JSX.Element {
   const { id } = useParams<{ id: string }>()
@@ -152,13 +153,13 @@ export default function MonochromeProjectDetail(): React.JSX.Element {
           </div>
         </div>
 
-        {/* 16:9 Showcase Cover Image */}
+        {/* Showcase Cover Image */}
         {coverImage && (
-          <div className="rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900/30 aspect-[16/9] w-full max-h-[560px] shadow-2xl">
+          <div className="rounded-3xl overflow-hidden border border-zinc-800 bg-zinc-900/30 w-full shadow-2xl">
             <img
               src={coverImage}
               alt={project.title}
-              className="w-full h-full object-cover"
+              className="w-full h-auto block"
             />
           </div>
         )}
@@ -254,16 +255,16 @@ export default function MonochromeProjectDetail(): React.JSX.Element {
               </h2>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
               {screenshots.map((shot, i) => (
                 <div
                   key={i}
-                  className="rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900 aspect-[9/16] shadow-lg group"
+                  className="group transition-transform duration-300 hover:-translate-y-1.5"
                 >
-                  <img
+                  <IPhoneFrame
                     src={shot}
                     alt={`${project.title} screenshot ${i + 1}`}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    imageClassName="transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
               ))}

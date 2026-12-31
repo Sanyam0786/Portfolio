@@ -351,4 +351,91 @@ export const projects: ProjectItem[] = [
       { value: "Dynamic", label: "Theming System" },
     ],
   },
+  {
+    id: "miogo-wellness",
+    title: "MioGo Wellness",
+    role: "React Native Developer",
+    description:
+      "A wellness companion app that helps users log sleep, mood, activity and diet, sync data from Apple Health and Health Connect, manage supplements and plans, and get guidance from Mio, an in-app AI coach.",
+    tags: [
+      "React Native",
+      "TypeScript",
+      "HealthKit",
+      "Health Connect",
+      "AI Chat",
+      "Redux Toolkit",
+      "TanStack Query",
+      "Firebase",
+    ],
+    coverColor: "bg-gradient-to-br from-indigo-400 to-violet-600",
+
+    coverImage: images.img_miogo,
+    screenshots: [
+      images.img_miogo1,
+      images.img_miogo2,
+      images.img_miogo3,
+      images.img_miogo4,
+      images.img_miogo5,
+    ],
+    demo: {
+      store: {
+        ios: "https://apps.apple.com/in/app/miogo-wellness/id6774163296",
+        android: "https://play.google.com/store/apps/details?id=com.miogo",
+      },
+    },
+
+    highlights: [
+      "Apple Health and Health Connect integration for sleep, workout and heart data",
+      "Custom sleep-detection logic that picks the primary sleep session from fragmented samples",
+      "AI coach chat with source links and suggested follow-up questions",
+      "Weekly and monthly insights for sleep, emotion, activity and diet",
+    ],
+
+    features: [
+      "Email sign up, verification, login and password reset",
+      "Guided onboarding questionnaire and profile setup",
+      "Daily logging for sleep, emotion, activity and diet",
+      "Wellness score, today's priority and AI insight on the home screen",
+      "Recommended plans with like, remind-me-later and learn-more actions",
+      "Supplement tracking with add, activate and remove controls",
+      "AI coach chat with paginated history",
+      "Push notifications with Firebase Cloud Messaging and Notifee",
+      "Profile photo upload to AWS S3",
+      "Remote-configured app update prompt using Firestore",
+    ],
+
+    challenges: [
+      {
+        problem:
+          "Health platforms return sleep as many fragmented samples, including naps and short wake-ups, so a simple sum gives misleading results",
+        solution:
+          "Grouped samples into 7 PM to 7 PM sleep days, merged gaps of up to one hour, and scored each cluster on duration, continuity and timing to select the primary sleep",
+      },
+      {
+        problem:
+          "Supporting two health platforms with different APIs, permission models and availability",
+        solution:
+          "Built a shared health service and platform-specific data hooks for HealthKit and Health Connect, with fallbacks for denied permissions or a missing Health Connect app",
+      },
+      {
+        problem:
+          "Keeping health data and home screen insights fresh when users return to the app",
+        solution:
+          "Refetched data on screen focus and app foreground, then synced health metrics to the backend with TanStack Query mutations",
+      },
+      {
+        problem:
+          "Resuming users at the right step across sign up, profile setup, onboarding and health connection",
+        solution:
+          "Derived the initial route from persisted Redux state, and handled expired sessions centrally with an Axios interceptor",
+      },
+    ],
+
+    impact: [
+      { value: "Weekly & Monthly", label: "Trend Insights" },
+      { value: "2 Platforms", label: "Health Data Sync" },
+      { value: "4-in-1", label: "Sleep, Mood, Activity & Diet" },
+      { value: "AI Coach", label: "Guided Support" },
+    ],
+  },
 ];

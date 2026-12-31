@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { projects } from '../../../data/projects'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -6,6 +6,7 @@ import { ArrowLeft, Users, Zap, Calendar, ExternalLink, FolderX, Sun, Moon } fro
 import { FiGithub } from 'react-icons/fi'
 import { useTheme } from '../context/ThemeContext'
 import ContactModal from '../components/ContactModal'
+import IPhoneFrame from '../../components/IPhoneFrame'
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -25,6 +26,28 @@ export default function ProjectDetail() {
   const project = projects.find(p => p.id === id)
   const { isDark, toggle } = useTheme()
   const [contactOpen, setContactOpen] = useState(false)
+  const scrollContainerRef = useRef<HTMLDivElement>(null)
+  const [isScreenshotsScrollable, setIsScreenshotsScrollable] = useState(false)
+
+  // Check if the screenshots row actually overflows horizontally
+  useEffect(() => {
+    const el = scrollContainerRef.current
+    if (!el) return
+
+    const checkScrollable = () => {
+      setIsScreenshotsScrollable(el.scrollWidth > el.clientWidth + 2)
+    }
+
+    checkScrollable()
+    const observer = new ResizeObserver(checkScrollable)
+    observer.observe(el)
+    window.addEventListener('resize', checkScrollable)
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', checkScrollable)
+    }
+  }, [id])
 
   // Dynamically update document title and description for SEO
   useEffect(() => {
@@ -206,7 +229,7 @@ export default function ProjectDetail() {
             <img
               src={coverImage}
               alt={`${project.title} cover preview`}
-              className="w-full object-cover max-h-[500px] hover:scale-[1.01] transition-transform duration-500"
+              className="w-full h-auto block hover:scale-[1.01] transition-transform duration-500"
             />
           </motion.div>
         ) : (
@@ -289,8 +312,15 @@ export default function ProjectDetail() {
             <div className="fancy-underline mb-6" />
 
             {/* Horizontally scrollable row of phone frames */}
-            <div className="overflow-x-auto pb-4 -mx-6 px-6 pt-4">
-              <div className="flex gap-5 w-max">
+            <div
+              ref={scrollContainerRef}
+              className={`pb-4 -mx-6 px-6 pt-4 ${
+                isScreenshotsScrollable
+                  ? 'overflow-x-auto scrollbar-thin'
+                  : 'overflow-x-hidden no-scrollbar'
+              }`}
+            >
+              <div className="flex gap-4 w-max">
                 {screenshots.map((src, idx) => (
                   <motion.div
                     key={idx}
@@ -302,26 +332,11 @@ export default function ProjectDetail() {
                     className="flex-shrink-0"
                   >
                     {/* Phone frame */}
-                    <div className="relative w-[160px] sm:w-[190px]">
-                      {/* Outer shell */}
-                      <div className="rounded-[2.4rem] border-[6px] border-slate-800 dark:border-slate-700 bg-slate-800 dark:bg-slate-700 shadow-2xl overflow-hidden">
-                        {/* Notch */}
-                        <div className="relative bg-slate-800 dark:bg-slate-700 flex justify-center pt-2 pb-1">
-                          <div className="w-16 h-4 bg-slate-900 dark:bg-slate-900 rounded-full" />
-                        </div>
-                        {/* Screen */}
-                        <div className="bg-black overflow-hidden" style={{ borderRadius: '0 0 1.6rem 1.6rem' }}>
-                          <img
-                            src={src}
-                            alt={`${project.title} app screenshot ${idx + 1}`}
-                            className="w-full object-cover"
-                            style={{ aspectRatio: '9/19.5' }}
-                          />
-                        </div>
-                      </div>
-                      {/* Home bar pill */}
-                      <div className="mx-auto mt-2 w-10 h-1 bg-slate-300 dark:bg-slate-700 rounded-full" />
-                    </div>
+                    <IPhoneFrame
+                      src={src}
+                      alt={`${project.title} app screenshot ${idx + 1}`}
+                      className="w-[180px] sm:w-[205px]"
+                    />
                   </motion.div>
                 ))}
               </div>

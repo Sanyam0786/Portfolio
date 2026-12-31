@@ -207,12 +207,12 @@ const SkillsSection = (): React.JSX.Element => {
                     </h3>
 
                     {/* Level Badge */}
-                    <span className={`text-xs font-medium px-3 py-1 rounded-full pointer-events-none ${skill.level === 'Expert'
+                    {/* {skill.level && <span className={`text-xs font-medium px-3 py-1 rounded-full pointer-events-none ${skill.level === 'Expert'
                       ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900'
                       : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
                       }`}>
                       {skill.level}
-                    </span>
+                    </span>} */}
 
                     {/* Animated indicator on hover */}
                     <div className="w-6 h-0.5 bg-indigo-500 dark:bg-indigo-400 rounded-full group-hover:w-10 transition-all duration-300 pointer-events-none" />

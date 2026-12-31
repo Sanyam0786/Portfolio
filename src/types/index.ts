@@ -25,7 +25,7 @@ export interface ExperienceItem {
 export interface SkillItem {
   name: string;
   icon: string;
-  level: string;
+  level?: string;
 }
 
 export interface ProjectDemoStore {
