@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { projects } from '../../../data/projects'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -6,7 +6,7 @@ import { ArrowLeft, Users, Zap, Calendar, ExternalLink, FolderX, Sun, Moon } fro
 import { FiGithub } from 'react-icons/fi'
 import { useTheme } from '../context/ThemeContext'
 import ContactModal from '../components/ContactModal'
-import IPhoneFrame from '../../components/IPhoneFrame'
+import ScreenshotRow from '../../components/ScreenshotRow'
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -26,29 +26,6 @@ export default function ProjectDetail() {
   const project = projects.find(p => p.id === id)
   const { isDark, toggle } = useTheme()
   const [contactOpen, setContactOpen] = useState(false)
-  const scrollContainerRef = useRef<HTMLDivElement>(null)
-  const [isScreenshotsScrollable, setIsScreenshotsScrollable] = useState(false)
-
-  // Check if the screenshots row actually overflows horizontally
-  useEffect(() => {
-    const el = scrollContainerRef.current
-    if (!el) return
-
-    const checkScrollable = () => {
-      setIsScreenshotsScrollable(el.scrollWidth > el.clientWidth + 2)
-    }
-
-    checkScrollable()
-    const observer = new ResizeObserver(checkScrollable)
-    observer.observe(el)
-    window.addEventListener('resize', checkScrollable)
-
-    return () => {
-      observer.disconnect()
-      window.removeEventListener('resize', checkScrollable)
-    }
-  }, [id])
-
   // Dynamically update document title and description for SEO
   useEffect(() => {
     if (project) {
@@ -311,36 +288,7 @@ export default function ProjectDetail() {
             <h2 className="section-title heading-gradient mb-2">App Screenshots</h2>
             <div className="fancy-underline mb-6" />
 
-            {/* Horizontally scrollable row of phone frames */}
-            <div
-              ref={scrollContainerRef}
-              className={`pb-4 -mx-6 px-6 pt-4 ${
-                isScreenshotsScrollable
-                  ? 'overflow-x-auto scrollbar-thin'
-                  : 'overflow-x-hidden no-scrollbar'
-              }`}
-            >
-              <div className="flex gap-4 w-max">
-                {screenshots.map((src, idx) => (
-                  <motion.div
-                    key={idx}
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: idx * 0.08 }}
-                    viewport={{ once: true }}
-                    whileHover={{ y: -8, scale: 1.03 }}
-                    className="flex-shrink-0"
-                  >
-                    {/* Phone frame */}
-                    <IPhoneFrame
-                      src={src}
-                      alt={`${project.title} app screenshot ${idx + 1}`}
-                      className="w-[180px] sm:w-[205px]"
-                    />
-                  </motion.div>
-                ))}
-              </div>
-            </div>
+            <ScreenshotRow screenshots={screenshots} title={project.title} />
           </motion.div>
         )}
 

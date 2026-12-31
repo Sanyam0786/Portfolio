@@ -16,7 +16,7 @@ import { FiGithub } from 'react-icons/fi'
 import { projects } from '../../../data/projects'
 import MonochromeFooter from '../components/Footer'
 import ContactModal from '../components/ContactModal'
-import IPhoneFrame from '../../components/IPhoneFrame'
+import ScreenshotRow from '../../components/ScreenshotRow'
 
 export default function MonochromeProjectDetail(): React.JSX.Element {
   const { id } = useParams<{ id: string }>()
@@ -255,20 +255,7 @@ export default function MonochromeProjectDetail(): React.JSX.Element {
               </h2>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
-              {screenshots.map((shot, i) => (
-                <div
-                  key={i}
-                  className="group transition-transform duration-300 hover:-translate-y-1.5"
-                >
-                  <IPhoneFrame
-                    src={shot}
-                    alt={`${project.title} screenshot ${i + 1}`}
-                    imageClassName="transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-              ))}
-            </div>
+            <ScreenshotRow screenshots={screenshots} title={project.title} />
           </div>
         )}
       </main>

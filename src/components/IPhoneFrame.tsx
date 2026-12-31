@@ -4,7 +4,7 @@ interface IPhoneFrameProps {
   src: string
   alt: string
   className?: string
-  imageClassName?: string
+  slide?: React.ReactNode
 }
 
 /**
@@ -16,7 +16,7 @@ export default function IPhoneFrame({
   src,
   alt,
   className = '',
-  imageClassName = '',
+  slide,
 }: IPhoneFrameProps): React.JSX.Element {
   return (
     <div className={`relative select-none ${className}`}>
@@ -56,12 +56,12 @@ export default function IPhoneFrame({
             style={{ aspectRatio: '9 / 19.5' }}
           >
             {/* App Screenshot */}
-            <img
+            {slide ?? <img
               src={src}
               alt={alt}
               loading="lazy"
-              className={`w-full h-full object-cover object-top ${imageClassName}`}
-            />
+              className="w-full h-full object-cover object-top"
+            />}
 
             {/* Floating Dynamic Island */}
             <div
