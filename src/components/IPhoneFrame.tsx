@@ -1,4 +1,5 @@
 import React from "react";
+import ScreenshotImage from "./ScreenshotImage";
 
 interface IPhoneFrameProps {
   src: string;
@@ -56,14 +57,7 @@ export default function IPhoneFrame({
             style={{ aspectRatio: "9 / 19.5" }}
           >
             {/* App Screenshot */}
-            {slide ?? (
-              <img
-                src={src}
-                alt={alt}
-                loading="lazy"
-                className="w-full h-full object-cover object-top"
-              />
-            )}
+            {slide ?? <ScreenshotImage key={src} src={src} alt={alt} />}
 
             {/* Floating Dynamic Island */}
             {/* <div

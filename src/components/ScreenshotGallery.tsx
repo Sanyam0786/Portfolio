@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import IPhoneFrame from './IPhoneFrame'
+import ScreenshotImage from './ScreenshotImage'
 
 interface Props {
   screenshots: string[]
@@ -85,12 +86,9 @@ export default function ScreenshotGallery({ screenshots, index, title, className
               alt={description(current)}
               slide={
                 <AnimatePresence initial={false} custom={direction.current}>
-                  <motion.img
+                  <motion.div
                     key={position}
-                    src={screenshots[current]}
-                    alt={description(current)}
-                    draggable={false}
-                    className="absolute inset-0 h-full w-full object-cover object-top"
+                    className="absolute inset-0"
                     custom={direction.current}
                     variants={{
                       enter: (step: number) => ({ x: `${step * 100}%` }),
@@ -100,7 +98,9 @@ export default function ScreenshotGallery({ screenshots, index, title, className
                     animate={{ x: '0%' }}
                     exit="exit"
                     transition={{ duration: reducedMotion ? 0 : 0.24, ease: 'easeOut' }}
-                  />
+                  >
+                    <ScreenshotImage src={screenshots[current]} alt={description(current)} eager />
+                  </motion.div>
                 </AnimatePresence>
               }
             />
