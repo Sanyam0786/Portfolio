@@ -802,4 +802,85 @@ export const projects: ProjectItem[] = [
       { value: "Custom", label: "Pricing & Discounts" },
     ],
   },
+
+  {
+    id: "hua-shen-herbs",
+    status: "live",
+    title: "Hua Shen Herbs",
+    role: "React Developer",
+    description:
+      "An online herbal medicine portal that uses AI to analyze questionnaire responses and a tongue photo. Patients review any potential contradictions the AI flags, then choose a herbal recommendation or a live Zoom consultation with a practitioner.",
+    tags: [
+      "React",
+      "Stripe",
+      "TanStack Query",
+      "React Router",
+      "AWS S3",
+      "Firebase",
+      "Subscriptions",
+      "HealthTech",
+      "AI",
+    ],
+    coverColor: "bg-gradient-to-br from-emerald-700 to-teal-900",
+    coverImage: images.img_yingyang,
+    screenshots: [],
+    demo: {
+      web: "https://huashenherbs.com/",
+    },
+
+    highlights: [
+      "Patients review potential contradictions flagged by AI before choosing a consultation",
+      "Patients see what they will pay for each option before saving a card",
+      "Practitioners review the intake before any charge is made",
+      "Subscribers can report symptom changes and upload a new tongue photo each month",
+    ],
+
+    features: [
+      "Health questionnaire and tongue photo upload",
+      "AI review of questionnaire responses and the uploaded photo",
+      "Option to confirm the results or flag a contradiction and regenerate the plan",
+      "Comparison of written recommendations and live Zoom consultations with itemized fees",
+      "New and saved card support through Stripe",
+      "Online scheduling for Zoom consultations",
+      "Recommendation review with an approval deadline and options to accept or decline",
+      "Delivery address selection and management",
+      "Monthly subscription enrollment through hosted checkout",
+      "Check-in forms with symptom ratings and tongue photo uploads",
+      "Assessment and order updates while patients wait for their next check-in",
+    ],
+
+    challenges: [
+      {
+        problem:
+          "Patients needed to provide a payment method before the practitioner knew the final charge.",
+        solution:
+          "Stripe SetupIntents save the card without charging it. The payment screen explains how the fee changes if the patient accepts or declines the recommendation.",
+      },
+      {
+        problem:
+          "Stripe could save the card successfully even if the portal failed to record the confirmation.",
+        solution:
+          "A retry dialog lets patients resend the confirmation without entering their card details again.",
+      },
+      {
+        problem:
+          "Returning to the payment page could prompt patients to authorize the same card twice.",
+        solution:
+          "The portal tracks card authorization for each questionnaire submission and shows a confirmation when patients return.",
+      },
+      {
+        problem:
+          "Patients could open a monthly check-in link before their assessment or order was ready.",
+        solution:
+          "The portal validates the link token and shows the current assessment or order status until the check-in form becomes available.",
+      },
+    ],
+
+    impact: [
+      { value: "AI", label: "Contradiction Detection" },
+      { value: "Live", label: "Zoom Consultations" },
+      { value: "72h", label: "Decision Window" },
+      { value: "Monthly", label: "Patient Check-ins" },
+    ],
+  },
 ];
