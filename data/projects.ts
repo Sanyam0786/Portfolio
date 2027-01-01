@@ -756,9 +756,7 @@ export const projects: ProjectItem[] = [
       images.img_tuck13,
       images.img_tuck14,
     ],
-    demo: {
-      web: "https://business.tuckapp.co/client-admin/login",
-    },
+    demo: { web: "" },
 
     highlights: [
       "White-label client portals with dynamic theming for each company",

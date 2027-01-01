@@ -281,7 +281,7 @@ export default function ProjectDetail() {
         {screenshots.length > 0 && (
           <motion.div {...scrollReveal}>
             <h2 className="section-title heading-gradient mb-2">
-              App Screenshots
+              Project Screenshots
             </h2>
             <div className="fancy-underline mb-6" />
 

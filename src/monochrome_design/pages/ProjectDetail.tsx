@@ -103,7 +103,7 @@ export default function MonochromeProjectDetail(): React.JSX.Element {
           </p>
 
           {/* Action Links (Stores & GitHub) */}
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="flex flex-wrap gap-3 pt-2 empty:hidden">
             {iosUrl && (
               <a
                 href={iosUrl}
@@ -249,10 +249,10 @@ export default function MonochromeProjectDetail(): React.JSX.Element {
           <div className="space-y-6 pt-6 border-t border-zinc-900">
             <div className="space-y-1">
               <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 font-semibold">
-                App Interface
+                Project Gallery
               </span>
               <h2 className="text-2xl font-bold text-white tracking-tight">
-                Screenshots ({screenshots.length})
+                Project Screenshots ({screenshots.length})
               </h2>
             </div>
 
