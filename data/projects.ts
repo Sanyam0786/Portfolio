@@ -285,6 +285,7 @@ export const projects: ProjectItem[] = [
 
   {
     id: "kyora-iq",
+    status: "live",
     title: "Kyora IQ",
     role: "React Native Developer",
     description:
@@ -353,6 +354,7 @@ export const projects: ProjectItem[] = [
   },
   {
     id: "miogo-wellness",
+    status: "live",
     title: "MioGo Wellness",
     role: "React Native Developer",
     description:
@@ -440,6 +442,7 @@ export const projects: ProjectItem[] = [
   },
   {
     id: "mindprint-studio",
+    status: "live",
     title: "MindPrint Studio",
     role: "React Native Developer",
     description:
@@ -532,7 +535,8 @@ export const projects: ProjectItem[] = [
   },
   {
     id: "whatnot2eat",
-    title: "WhatNot2Eat Gluten+ Scanner",
+    status: "live",
+    title: "WhatNot2Eat Gluten + Scanner",
     role: "React Native Developer",
     description:
       "A food scanning app for Australian shoppers that checks products for gluten, dairy, soy, additives and more by barcode or search, and suggests better alternatives. Available in Australia only.",
@@ -620,6 +624,7 @@ export const projects: ProjectItem[] = [
 
   {
     id: "ventari",
+    status: "live",
     title: "Ventari",
     role: "React Native & Web Developer",
     description:
@@ -719,6 +724,7 @@ export const projects: ProjectItem[] = [
 
   {
     id: "tuck",
+    status: "live",
     title: "Tuck",
     role: "React Developer",
     description:

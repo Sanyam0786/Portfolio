@@ -36,7 +36,6 @@ export interface ProjectDemoStore {
 export interface ProjectDemo {
   store?: ProjectDemoStore | string;
   web?: string;
-  available?: boolean;
 }
 
 export interface ProjectChallenge {
@@ -49,7 +48,15 @@ export interface ProjectImpact {
   label: string;
 }
 
+export type ProjectStatus =
+  | "live"
+  | "in-development"
+  | "maintenance"
+  | "completed"
+  | "discontinued";
+
 export interface ProjectItem {
+  status: ProjectStatus;
   id: string;
   title: string;
   role: string;

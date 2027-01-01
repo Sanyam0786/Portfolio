@@ -1,3 +1,4 @@
+import ProjectStatusBadge from '../../components/ProjectStatusBadge'
 import React, { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -90,6 +91,7 @@ export default function MonochromeProjectDetail(): React.JSX.Element {
             <span className="text-xs font-mono px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300">
               {project.role}
             </span>
+            <ProjectStatusBadge status={project.status} variant="monochrome" />
           </div>
 
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight">
