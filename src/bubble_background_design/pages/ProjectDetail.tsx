@@ -1,3 +1,4 @@
+import { scrollReveal } from '../../scrollReveal'
 import React, { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { projects } from '../../../data/projects'
@@ -7,19 +8,6 @@ import { FiGithub } from 'react-icons/fi'
 import { useTheme } from '../context/ThemeContext'
 import ContactModal from '../components/ContactModal'
 import ScreenshotRow from '../../components/ScreenshotRow'
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.12, delayChildren: 0.2 }
-  }
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.2, 0.9, 0.2, 1] } }
-}
 
 export default function ProjectDetail() {
   const { id } = useParams()
@@ -110,13 +98,10 @@ export default function ProjectDetail() {
   return (
     <motion.div
       className="min-h-screen bg-transparent text-slate-900 dark:text-slate-100 transition-colors duration-300 relative z-10"
-      initial="hidden"
-      animate="show"
-      variants={containerVariants}
     >
       {/* Top Floating Glass Navigation */}
       <motion.div
-        variants={itemVariants}
+        {...scrollReveal}
         className="max-w-6xl mx-auto px-6 py-6"
       >
         <div className="flex items-center justify-between glass px-5 py-3 rounded-2xl border border-white/60 dark:border-slate-800 shadow-sm">
@@ -170,7 +155,7 @@ export default function ProjectDetail() {
 
       {/* Project Hero Header & Cover Showcase */}
       <motion.div
-        variants={itemVariants}
+        {...scrollReveal}
         className="max-w-6xl mx-auto px-6 mb-12 sm:mb-16"
       >
         {/* Title & Description Header */}
@@ -198,9 +183,6 @@ export default function ProjectDetail() {
         {/* Cover Showcase Image */}
         {coverImage ? (
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
             className="rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border border-slate-200/80 dark:border-slate-800 bg-slate-100 dark:bg-slate-900"
           >
             <img
@@ -219,11 +201,10 @@ export default function ProjectDetail() {
 
       {/* Main Content Grid */}
       <motion.div
-        variants={containerVariants}
         className="max-w-6xl mx-auto px-6 space-y-12 pb-20"
       >
         {/* Overview Cards */}
-        <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <motion.div {...scrollReveal} className="grid grid-cols-1 sm:grid-cols-3 gap-5">
           {/* Role Card */}
           <motion.div
             whileHover={{ y: -4 }}
@@ -284,7 +265,7 @@ export default function ProjectDetail() {
 
         {/* ── Mobile Screenshots Gallery ── */}
         {screenshots.length > 0 && (
-          <motion.div variants={itemVariants}>
+          <motion.div {...scrollReveal}>
             <h2 className="section-title heading-gradient mb-2">App Screenshots</h2>
             <div className="fancy-underline mb-6" />
 
@@ -294,17 +275,14 @@ export default function ProjectDetail() {
 
         {/* Highlights Section */}
         {project.highlights && project.highlights.length > 0 && (
-          <motion.div variants={itemVariants}>
+          <motion.div>
             <h2 className="section-title heading-gradient mb-2">Key Highlights</h2>
             <div className="fancy-underline mb-6" />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {project.highlights.map((highlight, idx) => (
+              {project.highlights.map(highlight => (
                 <motion.div
                   key={highlight}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  viewport={{ once: true }}
+                  {...scrollReveal}
                   className="flex gap-3 items-start p-4 bg-slate-50/90 dark:bg-slate-800/70 rounded-xl border border-slate-200/80 dark:border-slate-700/80 hover:border-slate-300 dark:hover:border-slate-600 transition-colors backdrop-blur-sm"
                 >
                   <div className="w-2 h-2 bg-indigo-600 dark:bg-indigo-400 rounded-full mt-2 flex-shrink-0"></div>
@@ -317,17 +295,14 @@ export default function ProjectDetail() {
 
         {/* Features Section */}
         {project.features && project.features.length > 0 && (
-          <motion.div variants={itemVariants}>
+          <motion.div>
             <h2 className="section-title heading-gradient mb-2">Core Features</h2>
             <div className="fancy-underline mb-6" />
             <div className="space-y-3">
-              {project.features.map((feature, idx) => (
+              {project.features.map(feature => (
                 <motion.div
                   key={feature}
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  viewport={{ once: true }}
+                  {...scrollReveal}
                   className="p-4 bg-white/90 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 rounded-xl hover:shadow-md transition-shadow backdrop-blur-sm"
                 >
                   <p className="text-slate-700 dark:text-slate-300 text-sm leading-relaxed">{feature}</p>
@@ -339,17 +314,14 @@ export default function ProjectDetail() {
 
         {/* Challenges & Solutions */}
         {project.challenges && project.challenges.length > 0 && (
-          <motion.div variants={itemVariants}>
+          <motion.div>
             <h2 className="section-title heading-gradient mb-2">Challenges & Solutions</h2>
             <div className="fancy-underline mb-6" />
             <div className="space-y-4">
               {project.challenges.map((challenge, idx) => (
                 <motion.div
                   key={idx}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  viewport={{ once: true }}
+                  {...scrollReveal}
                   className="grid grid-cols-1 md:grid-cols-2 gap-4"
                 >
                   <div className="p-4 bg-rose-50/80 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-900/40 rounded-xl backdrop-blur-sm">
@@ -368,7 +340,7 @@ export default function ProjectDetail() {
 
         {/* Demo & Links Section */}
         {hasAnyLinks && (
-          <motion.div variants={itemVariants}>
+          <motion.div {...scrollReveal}>
             <h2 className="section-title heading-gradient mb-2">Explore Project</h2>
             <div className="fancy-underline mb-6" />
             <div className={`grid grid-cols-1 sm:grid-cols-2 gap-4 ${project.demo?.web && iosUrl && androidUrl && !project.github ? 'lg:grid-cols-3' : ''}`}>
@@ -451,7 +423,7 @@ export default function ProjectDetail() {
 
         {/* Impact Stats */}
         {project.impact && (
-          <motion.div variants={itemVariants}>
+          <motion.div {...scrollReveal}>
             <h2 className="section-title heading-gradient mb-2">Impact</h2>
             <div className="fancy-underline mb-6" />
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -471,7 +443,7 @@ export default function ProjectDetail() {
 
         {/* Related Projects CTA */}
         <motion.div
-          variants={itemVariants}
+          {...scrollReveal}
           className="bg-slate-50/90 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-10 sm:p-12 text-center backdrop-blur-sm shadow-sm"
         >
           <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 mb-3 tracking-tight">Like what you see?</h3>

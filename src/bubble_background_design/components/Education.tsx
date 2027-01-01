@@ -1,40 +1,21 @@
+import { scrollReveal, revealViewport } from '../../scrollReveal'
 import React from 'react'
 import { education } from '../../../data/education'
 import { motion } from 'framer-motion'
-
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.12 } }
-}
-
-const item = {
-  hidden: { y: 14, opacity: 0 },
-  show: { y: 0, opacity: 1, transition: { duration: 0.56, ease: [0.2, 0.9, 0.2, 1] } }
-}
-
-const titleVariants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.2, 0.9, 0.2, 1] } }
-}
-
-const subtitleVariants = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { duration: 0.8, delay: 0.2 } }
-}
 
 export default function Education() {
   return (
     <section className="py-20 bg-slate-50 dark:bg-slate-900" aria-label="education" id="education">
       <div className="max-w-6xl mx-auto px-6">
-        <motion.div initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} variants={titleVariants}>
+        <motion.div {...scrollReveal}>
           <h3 className="section-title heading-gradient">Education</h3>
         </motion.div>
-        <motion.div className="fancy-underline mt-3" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} transition={{ duration: 0.6, delay: 0.3 }} viewport={{ once: true }} style={{ transformOrigin: 'left' }} />
-        <motion.p className="section-subtitle" variants={subtitleVariants} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }}>Academic background and focused coursework.</motion.p>
+        <motion.div className="fancy-underline mt-3" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} transition={{ duration: 0.2 }} viewport={revealViewport} style={{ transformOrigin: 'left' }} />
+        <motion.p className="section-subtitle" {...scrollReveal}>Academic background and focused coursework.</motion.p>
 
-        <motion.div className="timeline" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }} variants={container}>
+        <motion.div className="timeline">
           {education.map((ed, idx) => (
-            <motion.div key={ed.school} className="timeline-item" variants={item}>
+            <motion.div key={ed.school} className="timeline-item" {...scrollReveal}>
               {/* <div className="timeline-dot" aria-hidden /> */}
               <motion.div className="timeline-card bg-white dark:bg-slate-800 shadow-sm dark:shadow-slate-900/50" whileHover={{ y: -6, scale: 1.01 }} transition={{ type: 'spring', stiffness: 220, damping: 18 }}>
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">

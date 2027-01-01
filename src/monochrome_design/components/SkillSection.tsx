@@ -1,3 +1,4 @@
+import { scrollReveal } from '../../scrollReveal'
 import React from 'react'
 import { motion } from 'framer-motion'
 import { skills } from '../../../data/skills'
@@ -24,13 +25,10 @@ export default function MonochromeSkillsSection(): React.JSX.Element {
 
         {/* Skills Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5">
-          {skills.map((skill, index) => (
+          {skills.map(skill => (
             <motion.div
               key={skill.name}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.35, delay: index * 0.03 }}
+              {...scrollReveal}
               className="p-3.5 rounded-2xl bg-zinc-900/40 border border-zinc-800/80 hover:border-zinc-500 hover:bg-zinc-900 transition-all group flex items-center gap-3"
             >
               <div className="w-8 h-8 rounded-xl bg-zinc-950 border border-zinc-800 flex items-center justify-center p-1.5 flex-shrink-0 group-hover:border-zinc-700 transition-colors">

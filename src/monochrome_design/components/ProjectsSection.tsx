@@ -1,6 +1,5 @@
 import React from 'react'
-import { motion } from 'framer-motion'
-import { projects } from '../../../data/projects'
+import ProjectGrid from '../../components/ProjectGrid'
 import ProjectCard from './ProjectCard'
 
 export default function MonochromeProjectsSection(): React.JSX.Element {
@@ -23,19 +22,7 @@ export default function MonochromeProjectsSection(): React.JSX.Element {
         </div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-          {projects.map((project, idx) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-            >
-              <ProjectCard project={project} />
-            </motion.div>
-          ))}
-        </div>
+        <ProjectGrid Card={ProjectCard} className="grid grid-cols-1 md:grid-cols-2 gap-7" />
       </div>
     </section>
   )

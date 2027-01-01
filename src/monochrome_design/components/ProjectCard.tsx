@@ -17,6 +17,8 @@ export default function MonochromeProjectCard({ project }: ProjectCardProps): Re
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-zinc-950 border-b border-zinc-800/80">
         {project.coverImage ? (
           <img
+            loading="lazy"
+            decoding="async"
             src={project.coverImage}
             alt={project.title}
             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 filter grayscale-[25%] group-hover:grayscale-0"

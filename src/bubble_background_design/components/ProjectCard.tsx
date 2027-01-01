@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react'
+import React, { useRef } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ProjectItem } from '../../types'
@@ -22,15 +22,8 @@ export default function ProjectCard({ project }: ProjectCardProps): React.JSX.El
   const translateX = useTransform(smoothX, [-0.5, 0.5], [-5, 5])
   const translateY = useTransform(smoothY, [-0.5, 0.5], [-5, 5])
 
-  useEffect(() => {
-    // Disable on touch devices
-    if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
-      mouseX.set(0)
-      mouseY.set(0)
-    }
-  }, [mouseX, mouseY])
-
   function handlePointerMove(e: React.PointerEvent) {
+    if (e.pointerType !== 'mouse') return
     const el = cardRef.current
     if (!el) return
     const rect = el.getBoundingClientRect()
@@ -49,7 +42,6 @@ export default function ProjectCard({ project }: ProjectCardProps): React.JSX.El
     <div style={{ perspective: 1000 }} className="h-full">
       <motion.article
         ref={cardRef}
-        layout
         whileHover={{ scale: 1.03 }}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
@@ -60,16 +52,18 @@ export default function ProjectCard({ project }: ProjectCardProps): React.JSX.El
           y: translateY,
           transformStyle: 'preserve-3d',
         }}
-        className="rounded-2xl overflow-hidden shadow-lg project-card bg-white dark:bg-slate-800 relative h-full flex flex-col [clip-path:inset(0_round_1rem)] select-none"
+        className="rounded-2xl overflow-hidden project-card bg-white dark:bg-slate-800 relative h-full flex flex-col dark:[clip-path:inset(0_round_1rem)] select-none"
         data-cursor
       >
         <div className="card-glow" aria-hidden />
-        <Link to={`/projects/${project.id}`} className="block h-full flex flex-col">
+        <Link to={`/projects/${project.id}`} className="relative h-full flex flex-col overflow-hidden rounded-[inherit] [clip-path:inset(0_round_1rem)]">
           {/* ── Cover: image or gradient with curved top corners ── */}
           <div className="relative h-44 overflow-hidden flex-shrink-0 rounded-t-2xl">
             {project.coverImage ? (
               <>
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={project.coverImage}
                   alt={project.title}
                   className="absolute inset-0 w-full h-full object-cover rounded-t-2xl transition-transform duration-500"

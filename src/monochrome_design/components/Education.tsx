@@ -1,3 +1,4 @@
+import { scrollReveal } from '../../scrollReveal'
 import React from 'react'
 import { motion } from 'framer-motion'
 import { GraduationCap } from 'lucide-react'
@@ -24,13 +25,10 @@ export default function MonochromeEducation(): React.JSX.Element {
 
         {/* Education Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {education.map((edu, index) => (
+          {education.map(edu => (
             <motion.div
               key={edu.school}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.1 }}
+              {...scrollReveal}
               className="p-7 rounded-3xl bg-zinc-900/30 border border-zinc-800/80 hover:border-zinc-700 hover:bg-zinc-900/60 transition-all space-y-3 flex flex-col justify-between"
             >
               <div className="space-y-2">

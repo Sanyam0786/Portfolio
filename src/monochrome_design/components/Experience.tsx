@@ -1,3 +1,4 @@
+import { scrollReveal } from '../../scrollReveal'
 import React from 'react'
 import { motion } from 'framer-motion'
 import { Briefcase, ArrowUpRight } from 'lucide-react'
@@ -24,13 +25,10 @@ export default function MonochromeExperience(): React.JSX.Element {
 
         {/* Experience Timeline */}
         <div className="space-y-6">
-          {experience.map((exp, index) => (
+          {experience.map(exp => (
             <motion.div
               key={exp.company}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.1 }}
+              {...scrollReveal}
               className="p-7 rounded-3xl bg-zinc-900/30 border border-zinc-800/80 hover:border-zinc-700 hover:bg-zinc-900/60 transition-all space-y-4"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">

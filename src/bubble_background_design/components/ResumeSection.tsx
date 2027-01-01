@@ -1,14 +1,10 @@
+import { scrollReveal, revealViewport } from '../../scrollReveal'
 import React from 'react'
 import { motion } from 'framer-motion'
 import { Download, ExternalLink } from 'lucide-react'
 
 const resumePdfPath = '/resume/Sanyam_Mujavadia_Resume.pdf'
 const resumePreviewPath = '/resume/resume_preview.png'
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 15 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.2, 0.9, 0.2, 1] } }
-}
 
 export default function ResumeSection() {
   return (
@@ -24,10 +20,7 @@ export default function ResumeSection() {
           
           {/* Left Column: Heading sits directly beside top of the resume preview */}
           <motion.div 
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.05 }}
-            variants={itemVariants}
+            {...scrollReveal}
             className="lg:col-span-5 flex flex-col justify-start"
           >
             {/* Section Heading aligned beside top of preview */}
@@ -37,8 +30,8 @@ export default function ResumeSection() {
                 className="fancy-underline mt-2" 
                 initial={{ scaleX: 0 }} 
                 whileInView={{ scaleX: 1 }} 
-                transition={{ duration: 0.6, delay: 0.2 }} 
-                viewport={{ once: true }} 
+                transition={{ duration: 0.2 }}
+                viewport={revealViewport}
                 style={{ transformOrigin: 'left' }} 
               />
             </div>
@@ -79,10 +72,7 @@ export default function ResumeSection() {
           {/* Right Column: PDF Display Preview (Aligned at top with left column) */}
           <div className="lg:col-span-7 w-full">
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.05 }}
-              transition={{ duration: 0.6, ease: [0.2, 0.9, 0.2, 1] }}
+              {...scrollReveal}
               className="rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-800/90 shadow-xl overflow-hidden flex flex-col w-full"
             >
               {/* Window Top Bar */}

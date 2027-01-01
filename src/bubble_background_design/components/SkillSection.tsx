@@ -1,3 +1,4 @@
+import { scrollReveal, revealViewport } from '../../scrollReveal'
 import React, { useState, useRef, useEffect, useCallback } from 'react'
 import { motion } from 'framer-motion'
 import { skills } from '../../../data/skills'
@@ -128,38 +129,21 @@ const SkillsSection = (): React.JSX.Element => {
     }
   }
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1, delayChildren: 0.2 }
-    }
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.2, 0.9, 0.2, 1] } }
-  }
-
   return (
     <section className="py-20 bg-white dark:bg-slate-900 transition-colors duration-300 overflow-hidden" aria-label="skills" id="skills">
       <div className="max-w-6xl mx-auto px-6">
         <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={containerVariants}
+          {...scrollReveal}
         >
           {/* Section Title */}
-          <motion.div variants={itemVariants}>
+          <motion.div>
             <h2 className="section-title heading-gradient mb-3">Technical Skills</h2>
-            <motion.div className="fancy-underline mt-3" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} transition={{ duration: 0.6, delay: 0.3 }} viewport={{ once: true }} style={{ transformOrigin: 'left' }} />
+            <motion.div className="fancy-underline mt-3" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} transition={{ duration: 0.2 }} viewport={revealViewport} style={{ transformOrigin: 'left' }} />
             <p className="section-subtitle">Technologies and tools I work with</p>
           </motion.div>
 
           {/* Interactive Skills Carousel */}
           <motion.div
-            variants={itemVariants}
             ref={containerRef}
             className="relative overflow-hidden pt-6 pb-2 select-none"
             onMouseEnter={() => { isHoveredRef.current = true }}

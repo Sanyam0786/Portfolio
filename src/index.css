@@ -117,11 +117,16 @@ body {
 .project-card { position: relative; overflow: hidden; border-radius: 1rem; }
 .project-overlay { position: absolute; inset: 0; display:flex; align-items:flex-end; padding:1.25rem; transform: translateY(100%); transition: transform .36s cubic-bezier(.2,.9,.2,1), opacity .28s ease; z-index: 30; pointer-events: none; border-radius: 1rem; }
 .project-card:hover .project-overlay { transform: translateY(0%); opacity: 1; pointer-events: auto; }
-.tech-badge { background: rgba(255,255,255,0.9); color: #1e293b; padding: 0.25rem 0.5rem; border-radius: 9999px; font-size: 0.7rem; }
+.tech-badge { border: 1px solid #cbd5e1; background: rgba(255,255,255,0.9); color: #1e293b; padding: 0.25rem 0.5rem; border-radius: 9999px; font-size: 0.7rem; }
 
 /* Card lift & glow */
-.project-card { transition: box-shadow .22s ease, transform .22s ease; box-shadow: 0 10px 30px rgba(16,24,40,0.06); border-radius: 1rem; }
-.project-card:hover { box-shadow: 0 28px 60px rgba(16,24,40,0.1); }
+.project-card {
+  transition: box-shadow .22s ease, transform .22s ease;
+  box-shadow: 0 0 0 1px rgb(15 23 42 / 8%), 0 3px 6px rgb(15 23 42 / 5%), 0 10px 24px rgb(15 23 42 / 9%);
+}
+.project-card:hover {
+  box-shadow: 0 0 0 1px rgb(15 23 42 / 12%), 0 6px 12px rgb(15 23 42 / 6%), 0 16px 32px rgb(15 23 42 / 13%);
+}
 .card-glow { position: absolute; inset: -6px; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .28s ease, transform .28s ease; transform: translateY(6px); background: linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)); filter: blur(14px); z-index: 10; box-shadow: 0 12px 36px rgba(2,6,23,0.05); }
 .project-card:hover .card-glow { opacity: 1; transform: translateY(0); }
 
