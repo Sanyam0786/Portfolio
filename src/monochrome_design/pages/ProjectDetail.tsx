@@ -98,7 +98,7 @@ export default function MonochromeProjectDetail(): React.JSX.Element {
             {project.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-zinc-400 max-w-3xl leading-relaxed">
+          <p className="text-base sm:text-lg text-zinc-400 w-full leading-relaxed">
             {project.description}
           </p>
 

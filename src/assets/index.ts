@@ -67,6 +67,7 @@ import img_tuck12 from "./projects_image/img_tuck12.webp";
 import img_tuck13 from "./projects_image/img_tuck13.webp";
 import img_tuck14 from "./projects_image/img_tuck14.webp";
 import img_yingyang from "./projects_image/img_yingyang.webp";
+import img_righthome from "./projects_image/img_righthome.webp";
 
 export const icons = {
   // Active
@@ -140,4 +141,5 @@ export const images = {
   img_tuck13,
   img_tuck14,
   img_yingyang,
+  img_righthome,
 };

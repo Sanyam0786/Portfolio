@@ -881,4 +881,86 @@ export const projects: ProjectItem[] = [
       { value: "Monthly", label: "Patient Check-ins" },
     ],
   },
+
+  {
+    id: "right-home-solutions",
+    status: "live",
+    title: "Right Home Solutions",
+    role: "Full Stack Developer",
+    description:
+      "A real estate website and admin panel for a property owner who sells and rents out houses and land. Visitors browse listings and send inquiries, while the admin manages properties, leads, website content, and monthly rent from one place. The base design was created with Lovable AI and developed into a full product on Supabase.",
+    tags: [
+      "React",
+      "TypeScript",
+      "Supabase",
+      "Edge Functions",
+      "MailerSend",
+      "TanStack Query",
+      "Tailwind CSS",
+      "Lovable AI",
+      "CMS",
+      "Real Estate",
+    ],
+    coverColor: "bg-gradient-to-br from-slate-800 to-red-900",
+    coverImage: images.img_righthome,
+    screenshots: [],
+    demo: {
+      web: "https://righthomesolutions.net/",
+    },
+
+    highlights: [
+      "Public property website with an admin panel behind a secure login",
+      "Built-in CMS so the client can update website content without a developer",
+      "Automatic emails to the insurance contact when a house is added, rented, or sold",
+      "Monthly rent tracking with proof of payment, late fees, and overdue notices",
+      "Printable and downloadable rent reports and legal notices",
+    ],
+
+    features: [
+      "Property listings with search and filters by status, city, bedrooms, and price",
+      "Property detail pages with image galleries, maps, and inquiry forms",
+      "Sell Your House form for seller leads",
+      "Email updates for subscribers when listings change",
+      "Admin controls for properties, inquiries, and seller leads",
+      "CMS for banners, the About section, testimonials, contacts, social links, and footer",
+      "Tenant records, documents, and month-by-month payment history",
+      "Rent tracking for paid, pending, late, and overdue payments",
+      "Paid and unpaid rent reports with print and PDF export",
+      "Late notices and notice-to-pay documents generated from tenant records",
+    ],
+
+    challenges: [
+      {
+        problem:
+          "The insurance provider had to be told whenever a house was added, rented, or sold, which was easy to forget.",
+        solution:
+          "The admin panel detects these property events and triggers an email through a Supabase Edge Function and MailerSend.",
+      },
+      {
+        problem:
+          "The client needed to see which tenants had not paid without checking each record by hand.",
+        solution:
+          "The dashboard calculates rent status from due dates, payments, and postmark dates and flags overdue rent on screen and by email.",
+      },
+      {
+        problem:
+          "Late fees had to carry over to the next month without being charged twice.",
+        solution:
+          "The fee logic adds late charges to the following month's record and clears stale fees from paid records.",
+      },
+      {
+        problem:
+          "The client did not want to depend on a developer for everyday website changes.",
+        solution:
+          "The admin panel includes CMS controls for homepage slides, page content, testimonials, and contact details.",
+      },
+    ],
+
+    impact: [
+      { value: "Maps", label: "Property Locations" },
+      { value: "CMS", label: "Client-Managed Content" },
+      { value: "Seller", label: "Lead Pipeline" },
+      { value: "Emails", label: "Listing Alerts" },
+    ],
+  },
 ];

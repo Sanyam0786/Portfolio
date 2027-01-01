@@ -192,7 +192,7 @@ export default function ProjectDetail() {
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 dark:text-slate-100 tracking-tight leading-tight">
             {project.title}
           </h1>
-          <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
+          <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-slate-300 w-full leading-relaxed">
             {project.description}
           </p>
         </div>
