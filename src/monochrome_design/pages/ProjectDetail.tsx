@@ -4,7 +4,6 @@ import { motion } from 'framer-motion'
 import {
   ArrowLeft,
   Users,
-  ExternalLink,
   FolderX,
   Smartphone,
   Globe,
@@ -103,18 +102,6 @@ export default function MonochromeProjectDetail(): React.JSX.Element {
 
           {/* Action Links (Stores & GitHub) */}
           <div className="flex flex-wrap gap-3 pt-2">
-            {project.demo?.web && (
-              <a
-                href={project.demo.web}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition-all hover:scale-105 active:scale-95 shadow-md"
-              >
-                <Globe size={14} />
-                <span>Live Demo</span>
-              </a>
-            )}
-
             {iosUrl && (
               <a
                 href={iosUrl}
@@ -136,6 +123,18 @@ export default function MonochromeProjectDetail(): React.JSX.Element {
               >
                 <Smartphone size={14} />
                 <span>Google Play</span>
+              </a>
+            )}
+
+            {project.demo?.web && (
+              <a
+                href={project.demo.web}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 transition-all hover:scale-105 active:scale-95"
+              >
+                <Globe size={14} />
+                <span>Web App</span>
               </a>
             )}
 

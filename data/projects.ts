@@ -617,4 +617,103 @@ export const projects: ProjectItem[] = [
       { value: "Australian App", label: "Product Focus" },
     ],
   },
+
+  {
+    id: "ventari",
+    title: "Ventari",
+    role: "React Native & Web Developer",
+    description:
+      "A multi-tenant SaaS work execution platform for service businesses, where teams raise requests, assign and schedule work, capture photo proof and track progress across iOS, Android and web.",
+    tags: [
+      "React Native",
+      "React",
+      "TypeScript",
+      "TanStack Start",
+      "Tailwind CSS",
+      "SaaS",
+      "RevenueCat",
+      "Firebase",
+      "TanStack Query",
+      "AWS S3",
+    ],
+    coverColor: "bg-gradient-to-br from-blue-500 to-blue-800",
+
+    coverImage: images.img_ventari,
+    screenshots: [
+      images.img_ventari1,
+      images.img_ventari2,
+      images.img_ventari3,
+      images.img_ventari4,
+      images.img_ventari5,
+      images.img_ventari6,
+    ],
+    demo: {
+      store: {
+        ios: "https://apps.apple.com/in/app/ventari-app/id6810964888",
+        android: "https://play.google.com/store/apps/details?id=com.ventari",
+      },
+      web: "https://web.ventari.app",
+    },
+
+    highlights: [
+      "Mobile apps and web dashboard with role-based experiences for admins, managers and employees",
+      "Full work lifecycle from request and approval to assignment, execution and completion",
+      "Company subscriptions through RevenueCat, with in-app purchase on mobile and web billing in the browser",
+      "Public request link that lets a company's customers submit work requests without signing in",
+    ],
+
+    features: [
+      "Company registration, email verification and subscription plans",
+      "Work creation with checklists, priority, dates, location and photos",
+      "Work request submission, approval and rejection",
+      "Step-by-step task submission with notes and photo evidence",
+      "Calendar and organisation timeline views",
+      "Team, location and reusable template management",
+      "AI assistant for questions about work records",
+      "Guided product tours for sign up, admins and employees",
+      "English and Spanish language support",
+      "Push notifications and notification inbox on mobile",
+      "Web dashboard with overview charts, feature toggles and plan management",
+      "Light and dark themes on the web",
+    ],
+
+    challenges: [
+      {
+        problem:
+          "Three roles needing different navigation, actions and data within one app",
+        solution:
+          "Built role-based tabs and screens, with company feature flags that show or hide modules such as locations, templates and AI",
+      },
+      {
+        problem:
+          "Subscription status could lag on the backend right after a purchase, leaving paid users blocked",
+        solution:
+          "Combined backend status with RevenueCat entitlements and re-checked the profile after each purchase",
+      },
+      {
+        problem:
+          "A company can subscribe on mobile or web, but a store purchase cannot be managed from the browser",
+        solution:
+          "Detected which store the active subscription came from and showed the right management path for it",
+      },
+      {
+        problem:
+          "Uploading several evidence photos without exposing storage credentials",
+        solution:
+          "Used batch presigned URLs to upload images directly to AWS S3",
+      },
+      {
+        problem: "Helping new teams learn a multi-step workflow",
+        solution:
+          "Added guided tours with demo cards so managers and employees can practise before creating real work",
+      },
+    ],
+
+    impact: [
+      { value: "3 Roles", label: "Admin, Manager & Employee" },
+      { value: "3 Platforms", label: "iOS, Android & Web" },
+      { value: "Multi-Tenant", label: "SaaS Architecture" },
+      { value: "AI", label: "Work Assistant" },
+    ],
+  },
 ];

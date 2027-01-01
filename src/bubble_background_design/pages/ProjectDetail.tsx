@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { projects } from '../../../data/projects'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowLeft, Users, Zap, Calendar, ExternalLink, FolderX, Sun, Moon } from 'lucide-react'
+import { ArrowLeft, Users, Zap, Calendar, Globe, FolderX, Sun, Moon } from 'lucide-react'
 import { FiGithub } from 'react-icons/fi'
 import { useTheme } from '../context/ThemeContext'
 import ContactModal from '../components/ContactModal'
@@ -371,24 +371,7 @@ export default function ProjectDetail() {
           <motion.div variants={itemVariants}>
             <h2 className="section-title heading-gradient mb-2">Explore Project</h2>
             <div className="fancy-underline mb-6" />
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {project.demo?.web && (
-                <motion.a
-                  href={project.demo.web}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ scale: 1.02, y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="flex items-center gap-3 p-4 bg-slate-900 dark:bg-indigo-600 text-white rounded-xl hover:bg-slate-800 dark:hover:bg-indigo-500 transition-colors group shadow-md"
-                >
-                  <ExternalLink size={20} />
-                  <div>
-                    <p className="font-semibold">Live Demo</p>
-                    <p className="text-sm text-slate-400 dark:text-indigo-200">View the project online</p>
-                  </div>
-                </motion.a>
-              )}
-
+            <div className={`grid grid-cols-1 sm:grid-cols-2 gap-4 ${project.demo?.web && iosUrl && androidUrl && !project.github ? 'lg:grid-cols-3' : ''}`}>
               {/* App Store */}
               {iosUrl && (
                 <motion.a
@@ -425,6 +408,23 @@ export default function ProjectDetail() {
                   <div>
                     <p className="text-xs text-slate-400 leading-none mb-0.5">Get it on</p>
                     <p className="font-semibold text-base leading-tight">Google Play</p>
+                  </div>
+                </motion.a>
+              )}
+
+              {project.demo?.web && (
+                <motion.a
+                  href={project.demo.web}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.02, y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="flex items-center gap-4 p-4 bg-slate-900 dark:bg-slate-800 text-white rounded-xl hover:bg-slate-800 dark:hover:bg-slate-700 transition-colors group border border-transparent dark:border-slate-700 shadow-md"
+                >
+                  <Globe size={28} className="flex-shrink-0 opacity-90" />
+                  <div>
+                    <p className="text-xs text-slate-400 leading-none mb-0.5">Open in browser</p>
+                    <p className="font-semibold text-base leading-tight">Web App</p>
                   </div>
                 </motion.a>
               )}

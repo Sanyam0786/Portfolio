@@ -53,6 +53,13 @@ import img_whatnot2eat3 from "./projects_image/img_whatnot2eat3.png";
 import img_whatnot2eat4 from "./projects_image/img_whatnot2eat4.png";
 import img_whatnot2eat5 from "./projects_image/img_whatnot2eat5.png";
 import img_whatnot2eat6 from "./projects_image/img_whatnot2eat6.png";
+import img_ventari from "./projects_image/img_ventari.png";
+import img_ventari1 from "./projects_image/img_ventari1.png";
+import img_ventari2 from "./projects_image/img_ventari2.png";
+import img_ventari3 from "./projects_image/img_ventari3.png";
+import img_ventari4 from "./projects_image/img_ventari4.png";
+import img_ventari5 from "./projects_image/img_ventari5.png";
+import img_ventari6 from "./projects_image/img_ventari6.png";
 
 // Unused Project Images (Archived in ./unused/)
 import img_catchndealz from "./unused/img_catchndealz.jpg";
@@ -151,6 +158,13 @@ export const images = {
   img_whatnot2eat4,
   img_whatnot2eat5,
   img_whatnot2eat6,
+  img_ventari,
+  img_ventari1,
+  img_ventari2,
+  img_ventari3,
+  img_ventari4,
+  img_ventari5,
+  img_ventari6,
 
   // Unused
   img_catchndealz,
