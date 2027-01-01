@@ -51,6 +51,21 @@ import img_ventari3 from "./projects_image/img_ventari3.webp";
 import img_ventari4 from "./projects_image/img_ventari4.webp";
 import img_ventari5 from "./projects_image/img_ventari5.webp";
 import img_ventari6 from "./projects_image/img_ventari6.webp";
+import img_tuck from "./projects_image/img_tuck.webp";
+import img_tuck1 from "./projects_image/img_tuck1.webp";
+import img_tuck2 from "./projects_image/img_tuck2.webp";
+import img_tuck3 from "./projects_image/img_tuck3.webp";
+import img_tuck4 from "./projects_image/img_tuck4.webp";
+import img_tuck5 from "./projects_image/img_tuck5.webp";
+import img_tuck6 from "./projects_image/img_tuck6.webp";
+import img_tuck7 from "./projects_image/img_tuck7.webp";
+import img_tuck8 from "./projects_image/img_tuck8.webp";
+import img_tuck9 from "./projects_image/img_tuck9.webp";
+import img_tuck10 from "./projects_image/img_tuck10.webp";
+import img_tuck11 from "./projects_image/img_tuck11.webp";
+import img_tuck12 from "./projects_image/img_tuck12.webp";
+import img_tuck13 from "./projects_image/img_tuck13.webp";
+import img_tuck14 from "./projects_image/img_tuck14.webp";
 
 export const icons = {
   // Active
@@ -108,4 +123,19 @@ export const images = {
   img_ventari4,
   img_ventari5,
   img_ventari6,
+  img_tuck,
+  img_tuck1,
+  img_tuck2,
+  img_tuck3,
+  img_tuck4,
+  img_tuck5,
+  img_tuck6,
+  img_tuck7,
+  img_tuck8,
+  img_tuck9,
+  img_tuck10,
+  img_tuck11,
+  img_tuck12,
+  img_tuck13,
+  img_tuck14,
 };

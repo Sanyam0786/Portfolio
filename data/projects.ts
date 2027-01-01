@@ -716,4 +716,84 @@ export const projects: ProjectItem[] = [
       { value: "AI", label: "Work Assistant" },
     ],
   },
+
+  {
+    id: "tuck",
+    title: "Tuck",
+    role: "React Developer",
+    description:
+      "A B2B gift card platform where companies give their employees discounted gift cards through branded portals, with client, commission and pricing management for administrators.",
+    tags: [
+      "React",
+      "TypeScript",
+      "TanStack Query",
+      "JWT Auth",
+      "Role Based Access Control",
+      "White-Label",
+    ],
+    coverColor: "bg-gradient-to-br from-teal-400 to-cyan-600",
+
+    coverImage: images.img_tuck,
+    screenshots: [
+      images.img_tuck1,
+      images.img_tuck2,
+      images.img_tuck3,
+      images.img_tuck4,
+      images.img_tuck5,
+      images.img_tuck6,
+      images.img_tuck7,
+      images.img_tuck8,
+      images.img_tuck9,
+      images.img_tuck10,
+      images.img_tuck11,
+      images.img_tuck12,
+      images.img_tuck13,
+      images.img_tuck14,
+    ],
+    demo: {
+      web: "https://business.tuckapp.co/client-admin/login",
+    },
+
+    highlights: [
+      "White-label client portals with dynamic theming for each company",
+      "Employee marketplace for buying discounted gift cards",
+      "Admin dashboard for managing clients and commissions",
+      "Support for 150+ gift card providers",
+    ],
+
+    features: [
+      "Client onboarding and management",
+      "Commission-based pricing setup",
+      "Custom pricing and discount management",
+      "Branded portals for each client company",
+      "Gift card browsing and purchase for employees",
+      "JWT authentication with role-based access control",
+    ],
+
+    challenges: [
+      {
+        problem:
+          "Giving every client company its own branded portal without maintaining separate apps",
+        solution:
+          "Used dynamic theming so a shared codebase can present each company's branding",
+      },
+      {
+        problem:
+          "Handling different commissions and discounts across client companies",
+        solution:
+          "Built admin controls to manage commission-based and custom pricing per client",
+      },
+      {
+        problem: "Keeping admin, client and employee access properly separated",
+        solution: "Applied JWT authentication with role-based access control",
+      },
+    ],
+
+    impact: [
+      { value: "150+", label: "Gift Card Providers" },
+      { value: "White-Label", label: "Client Portals" },
+      { value: "B2B", label: "Employee Rewards" },
+      { value: "Custom", label: "Pricing & Discounts" },
+    ],
+  },
 ];
