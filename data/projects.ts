@@ -963,4 +963,85 @@ export const projects: ProjectItem[] = [
       { value: "Emails", label: "Listing Alerts" },
     ],
   },
+
+  {
+    id: "tennispreneur",
+    status: "live",
+    title: "Tennispreneur",
+    role: "React Developer",
+    description:
+      "A web platform where tennis players log matches and track goals, while coaches review performance dashboards and give feedback on journal entries. The switch from Stripe payment links to RevenueCat Web Billing preserved access for existing subscribers.",
+    tags: [
+      "React",
+      "Firebase",
+      "Firestore",
+      "RevenueCat",
+      "Web Billing",
+      "Redux Toolkit",
+      "Data Visualization",
+      "SaaS",
+      "SportsTech",
+    ],
+    coverColor: "bg-gradient-to-br from-lime-700 to-emerald-900",
+    coverImage: images.img_tennispreneur,
+    screenshots: [],
+    demo: {
+      web: "https://www.tennispreneurwebapp.com/login",
+    },
+
+    highlights: [
+      "Separate experiences for players and coaches",
+      "Payments moved from Stripe payment links to RevenueCat Web Billing",
+      "Existing and new subscribers handled by one access check",
+      "Match statistics with practice and tournament comparisons",
+      "Firebase-powered data and authentication with real-time coach updates",
+    ],
+
+    features: [
+      "Google and Apple sign-in",
+      "Match journal entries and history",
+      "Dashboards for win/loss ratio, sets, and match types",
+      "Goal tracking against achieved results",
+      "Coach dashboard with player list and unread journal counts",
+      "Coach comments on player journals",
+      "Player and coach invitations",
+      "AI-assisted report notes and PDF reports sent by email",
+      "Pro and Elite subscription plans with monthly and yearly billing",
+      "Subscription management through RevenueCat's hosted page",
+    ],
+
+    challenges: [
+      {
+        problem:
+          "Moving to a new payment system risked locking out customers who had already paid.",
+        solution:
+          "The access check reads existing Firestore subscription records first, then falls back to RevenueCat for new purchases.",
+      },
+      {
+        problem:
+          "A successful purchase might not be reflected in Firestore right away.",
+        solution:
+          "When RevenueCat shows an active entitlement that Firestore is missing, the website writes it back to the subscription record.",
+      },
+      {
+        problem:
+          "Hardcoded prices and plans could drift from what the billing system actually sells.",
+        solution:
+          "Plans and prices are loaded from RevenueCat offerings, and only available products can be purchased.",
+      },
+      {
+        problem:
+          "Coaches needed to spot new player journals without opening every profile.",
+        solution:
+          "Real-time Firestore listeners show an unread count for each player.",
+      },
+    ],
+
+    impact: [
+      { value: "RevenueCat", label: "Payment Revamp" },
+      { value: "2 Roles", label: "Player and Coach" },
+      { value: "Firestore", label: "Full Backend on Firebase" },
+      { value: "PDF", label: "Emailed Reports" },
+    ],
+  },
 ];
